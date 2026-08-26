@@ -1,0 +1,79 @@
+/* ==========================================================================
+   tokens.css — design tokens
+   --------------------------------------------------------------------------
+   The single source of truth for colour, type, borders and motion. Nothing
+   below this file in the cascade should contain a raw hex value; change a look
+   here and it changes everywhere.
+
+   Two named themes hang off [data-theme] on <html>, set by ui/theme.js:
+
+     pixel-retro  — muted NES slate, CRT amber, VT323, 3px pixel strokes.
+                    This is the default, so its values live in :root.
+     earthy-boho  — warm linen, terracotta + olive, Fraunces, 1px strokes.
+   ========================================================================== */
+
+:root {
+  --dur-fast: 120ms;
+  --dur-flip: 300ms;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+  --tile-min: 30px;
+  --tile-max: 108px;
+  --app-width: 900px;
+
+  /* ======================================================================
+     THEME A — pixel-retro  (default)
+     ====================================================================== */
+  color-scheme: dark;
+  --bg:        #1B1E23;
+  --surface:   #22272F;
+  --surface-2: #2A303A;
+  --inset:     #15171C;
+  --line:      #3A424E;
+  --line-soft: #2C323B;
+  --bd: 3px;
+  --text:   #E7E1D3;
+  --text-2: #A8A190;
+  --text-3: #7F8794;
+  --primary:        #E5A93C;
+  --primary-hover:  #F0B855;
+  --primary-active: #C98F2E;
+  --primary-ink:    #1B1E23;
+  --success:    #3E5935;
+  --on-success: #E7E1D3;
+  --danger:     #8C3B2B;
+  --warning:    #E5A93C;
+  --font: 'VT323', ui-monospace, 'Cascadia Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-body: 20px;
+  --lh: 1.15;
+  --tracking: .01em;
+}
+
+/* ==========================================================================
+   THEME B — earthy-boho
+   ========================================================================== */
+
+[data-theme="earthy-boho"] {
+  color-scheme: light;
+  --bg:        #F4EFEA;
+  --surface:   #ECE4DA;
+  --surface-2: #E4DACC;
+  --inset:     #E0D6C6;
+  --line:      #3B4937;
+  --line-soft: #C7BEAF;
+  --bd: 1px;
+  --text:   #23211E;
+  --text-2: #514C44;
+  --text-3: #7C766B;
+  --primary:        #9E472A;
+  --primary-hover:  #8A3D24;
+  --primary-active: #77341E;
+  --primary-ink:    #F4EFEA;
+  --success:    #3B4937;       
+  --on-success: #F4EFEA;       
+  --danger:     #9E472A;
+  --warning:    #9E472A;
+  --font: 'Fraunces', Georgia, 'Times New Roman', 'Iowan Old Style', serif;
+  --fs-body: 17px;
+  --lh: 1.4;
+  --tracking: 0;
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pixel-retro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>FlipX</title>
+  <meta name="description" content="FlipX — a small, fast memory card matching game. Three board sizes, three card sets, local stats. No dependencies.">
+  <meta name="theme-color" content="#1B1E23">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=VT323&display=swap">
+  <link rel="stylesheet" href="src/css/tokens.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/components.css">
+  <link rel="stylesheet" href="src/css/screens.css">
+</head>
+
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span>Flip<span class="brand-x">X</span></span>
+      <span class="brand-tag">Memory Match</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="sound-btn" class="icon-btn" type="button" aria-pressed="true" aria-label="Sound"></button>
+      <button id="theme-btn" class="icon-btn" type="button" aria-label="Theme"></button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- --------------------------------------------------------- home -->
+    <section id="screen-home" class="screen" aria-labelledby="home-title">
+      <div class="hero">
+        <h1 id="home-title">Flip<span class="brand-x">X</span></h1>
+        <p>Flip two cards. Find the pair. Beat your own clock.</p>
+      </div>
+
+      <div class="home-actions">
+        <button id="home-start" class="btn btn--primary btn--lg" type="button">Start game</button>
+        <button id="home-stats" class="btn btn--ghost btn--lg" type="button">Your stats</button>
+      </div>
+
+      <p class="tiny home-note">Everything is stored locally in your browser. No account, no server.</p>
+    </section>
+
+    <!-- --------------------------------------------------------- select -->
+    <section id="screen-select" class="screen" aria-labelledby="select-title">
+      <div class="row-between select-head">
+        <h2 id="select-title" class="screen-title">New game</h2>
+        <button class="btn btn--ghost btn--sm" type="button" data-navigate="home">&#8592; Home</button>
+      </div>
+
+      <div class="card stack">
+        <div class="select-group">
+          <p class="eyebrow" id="diff-label">Board size</p>
+          <div class="chips" id="diff-chips" role="group" aria-labelledby="diff-label"></div>
+        </div>
+
+        <div class="select-group">
+          <p class="eyebrow" id="mode-label">Card set</p>
+          <div class="chips" id="mode-chips" role="group" aria-labelledby="mode-label"></div>
+        </div>
+      </div>
+
+      <p class="tiny select-best" id="select-best"></p>
+      <button id="select-start" class="btn btn--primary btn--lg" type="button">Play</button>
+    </section>
+
+    <!-- ------------------------------------------------------- game -->
+    <section id="screen-game" class="screen" aria-labelledby="game-label">
+      <div class="game-head">
+        <button id="game-quit" class="btn btn--ghost btn--sm" type="button">&#8592; Quit</button>
+        <p class="game-label" id="game-label"></p>
+
+        <div class="hud">
+          <div class="hud-item">
+            <span class="hud-k">Time</span>
+            <span class="hud-v" id="hud-time">00:00</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">Moves</span>
+            <span class="hud-v" id="hud-moves">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">Pairs</span>
+            <span class="hud-v" id="hud-pairs">0/0</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="grid" class="grid" role="group" aria-label="Memory grid"></div>
+    </section>
+
+    <!-- ----------------------------------------------------------- result -->
+    <section id="screen-result" class="screen" aria-labelledby="result-heading">
+      <div class="card result">
+        <p class="eyebrow" id="result-board"></p>
+        <h2 id="result-heading" class="result-heading">Board cleared</h2>
+        <p class="result-time" id="result-time">00:00</p>
+        <div class="result-pills">
+          <span class="pill" id="result-moves"></span>
+          <span class="pill" id="result-accuracy"></span>
+        </div>
+        <div class="verdict" id="result-verdict">
+          <p class="verdict-title" id="result-verdict-title"></p>
+          <p class="muted tiny" id="result-verdict-body"></p>
+        </div>
+      </div>
+      <div class="stack result-actions">
+        <button id="result-again" class="btn btn--primary btn--lg" type="button">Play again</button>
+        <button class="btn btn--ghost btn--lg" type="button" data-navigate="select">Change board</button>
+        <button class="btn btn--ghost btn--lg" type="button" data-navigate="home">Home</button>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- stats -->
+    <section id="screen-stats" class="screen" aria-labelledby="stats-title">
+      <div class="row-between stats-head">
+        <h2 id="stats-title" class="screen-title">Your stats</h2>
+        <button class="btn btn--ghost btn--sm" type="button" data-navigate="home">&#8592; Home</button>
+      </div>
+      <div class="summary">
+        <div class="card">
+          <span class="summary-n" id="stat-games">0</span>
+          <span class="tiny">games</span>
+        </div>
+        <div class="card">
+          <span class="summary-n" id="stat-best">&mdash;</span>
+          <span class="tiny">best time</span>
+        </div>
+        <div class="card">
+          <span class="summary-n" id="stat-moves">0</span>
+          <span class="tiny">total moves</span>
+        </div>
+      </div>
+      <p class="stats-note" id="stats-note"></p>
+      <div class="card section-gap">
+        <p class="eyebrow stat-block-title">By board size</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Board</th>
+              <th scope="col">Played</th>
+              <th scope="col">Best</th>
+              <th scope="col">Average</th>
+              <th scope="col">Fewest moves</th>
+            </tr>
+          </thead>
+          <tbody id="stat-table"></tbody>
+        </table>
+      </div>
+
+      <div class="card section-gap">
+        <p class="eyebrow stat-block-title">Recent games</p>
+        <ul class="history" id="stat-history"></ul>
+      </div>
+
+      <div class="card section-gap">
+        <div class="confirm" id="stat-reset-wrap"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <p id="live" class="sr-only" role="status" aria-live="polite"></p>
+
+  <noscript>
+    <p class="card">FlipX needs JavaScript to run.</p>
+  </noscript>
+</div>
+
+<script type="module" src="src/js/main.js"></script>
+</body>
+</html>

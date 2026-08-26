@@ -1,0 +1,130 @@
+  /* --------------------------------------------------------------------------
+   screens.css — per-screen layout
+   --------------------------------------------------------------------------
+   Only rules that position a specific screen's contents. Shared pieces live in
+   components.css.
+   --------------------------------------------------------------------------*/
+
+.screen { display: none; }
+
+.screen.is-active {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  animation: screen-fade var(--dur-fast) var(--ease) both;
+}
+
+@keyframes screen-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.screen-title { font-size: 1.5em; }
+
+/* ------------------------------------------------------------------ home -- */
+
+#screen-home.is-active { justify-content: center; }
+
+.hero { margin-bottom: clamp(18px, 4vmin, 34px); }
+
+.hero h1 {
+  font-size: clamp(40px, 12vmin, 72px);
+  font-weight: 700;
+  line-height: .95;
+}
+
+.hero p { margin-top: 10px; color: var(--text-2); font-size: 1em; }
+
+.home-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 320px;
+}
+
+.home-note { margin-top: clamp(18px, 4vmin, 34px); }
+
+/* ---------------------------------------------------------------- select -- */
+
+#screen-select.is-active { justify-content: center; }
+
+.select-head { margin-bottom: clamp(12px, 2.4vmin, 18px); }
+.select-group + .select-group { margin-top: 4px; }
+.select-group .chips { margin-top: 9px; }
+.select-best { text-align: center; margin: clamp(10px, 2vmin, 16px) 0; }
+
+/* ------------------------------------------------------------------ game -- */
+
+.game-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(10px, 2vmin, 16px);
+}
+
+.game-label { font-weight: 700; font-size: .95em; }
+
+#screen-game .grid {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------- result -- */
+
+#screen-result.is-active { justify-content: center; }
+
+.result { text-align: center; }
+
+.result-time {
+  font-size: clamp(40px, 12vmin, 66px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.result-heading { font-size: 1.4em; margin: 6px 0 14px; }
+
+.result-pills {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.result-actions { margin-top: clamp(12px, 2.4vmin, 16px); }
+
+/* ----------------------------------------------------------------- stats -- */
+
+#screen-stats.is-active { justify-content: flex-start; }
+
+.stats-head { margin-bottom: clamp(10px, 2vmin, 18px); }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.summary .card { padding: 12px; text-align: center; }
+
+.summary-n {
+  font-size: 1.5em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: block;
+}
+
+.stats-note:empty { display: none; }
+.stats-note {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border-left: 4px solid var(--warning);
+  font-size: .8em;
+  color: var(--text-2);
+}
+
+.stat-block-title { margin-bottom: 8px; }

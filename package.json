@@ -1,0 +1,24 @@
+{
+  "name": "FlipX",
+  "version": "1.0.0",
+  "description": "A small, fast memory card matching game. No framework, no build step, no dependencies.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "SaurabhEffect",
+  "keywords": [
+    "game",
+    "memory",
+    "matching",
+    "vanilla-js",
+    "es-modules",
+    "no-dependencies"
+  ],
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
